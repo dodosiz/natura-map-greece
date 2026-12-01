@@ -4,9 +4,18 @@
     <loc>https://natura-map.gr/</loc>
   </url>
   <url>
+    <loc>https://natura-map.gr/?lang=en</loc>
+  </url>
+  <url>
     <loc>https://natura-map.gr/privacy</loc>
   </url>
   <url>
+    <loc>https://natura-map.gr/privacy?lang=en</loc>
+  </url>
+  <url>
     <loc>https://natura-map.gr/imprint</loc>
+  </url>
+  <url>
+    <loc>https://natura-map.gr/imprint?lang=en</loc>
   </url>
 </urlset>

@@ -3,20 +3,10 @@ import { TEXT } from "./i18n";
 import { initialLanguage, pageHref } from "./lang";
 import { openCookieSettings } from "./consent";
 import { updatePageMetadata } from "./seo";
+import seoMetadata from "../public/seo-metadata.json";
 
 type LegalPageKind = "privacy" | "imprint";
 type Language = "el" | "en";
-
-const SEO_DESCRIPTIONS: Record<Language, Record<LegalPageKind, string>> = {
-  el: {
-    privacy: "Μάθετε πώς ο ιστότοπος Χάρτης Natura Ελλάδα διαχειρίζεται τα δεδομένα, τα αιτήματα χάρτη και την προαιρετική χρήση τοποθεσίας.",
-    imprint: "Στοιχεία εκδότη και υπευθύνου για τον ιστότοπο Χάρτης Natura Ελλάδα.",
-  },
-  en: {
-    privacy: "Learn how Natura Map Greece handles website data, map requests, and optional location use.",
-    imprint: "Publisher and operator details for the Natura Map Greece website.",
-  },
-};
 
 const LEGAL_COPY: Record<
   Language,
@@ -472,8 +462,8 @@ export default function LegalPage({ page }: { page: LegalPageKind }) {
 
   useEffect(() => {
     updatePageMetadata({
-      title: `${copy.title} — ${TEXT[language].title}`,
-      description: SEO_DESCRIPTIONS[language][page],
+      title: seoMetadata[language][page].title,
+      description: seoMetadata[language][page].description,
       language,
       path: `/${page}`,
     });

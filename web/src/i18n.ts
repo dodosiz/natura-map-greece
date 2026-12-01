@@ -1,4 +1,5 @@
 ﻿import type { Language, SiteType } from "./api";
+import seoMetadata from "../public/seo-metadata.json";
 
 export interface Messages {
   title: string;
@@ -74,8 +75,8 @@ export const TEXT: Record<Language, Messages> = {
     dataCredit: "Πηγές δεδομένων:",
     dataModified: "αναπροβολή, απλοποίηση και παράγωγα μεγέθη",
     language: "Γλώσσα",
-    seoTitle: "Περιοχές Natura 2000 στην Ελλάδα | Χάρτης Natura Ελλάδα",
-    seoDescription: "Διαδραστικός χάρτης των περιοχών Natura 2000 στην Ελλάδα. Εξερευνήστε τόπους κοινοτικής σημασίας, ζώνες προστασίας πτηνών και κάλυψη ανά περιφέρεια.",
+    seoTitle: seoMetadata.el.home.title,
+    seoDescription: seoMetadata.el.home.description,
     aboutHeading: "Το δίκτυο Natura 2000 στην Ελλάδα",
     about: "Εξερευνήστε τις προστατευόμενες περιοχές της Ελλάδας, δείτε τόπους κοινοτικής σημασίας (ΤΚΣ), ζώνες ειδικής προστασίας (ΖΕΠ) και την κάλυψη Natura 2000 ανά περιφέρεια.",
     lastSync: "Τελευταίος συγχρονισμός δεδομένων:",
@@ -129,8 +130,8 @@ export const TEXT: Record<Language, Messages> = {
     dataCredit: "Data sources:",
     dataModified: "reprojected, simplified, derived measurements",
     language: "Language",
-    seoTitle: "Natura 2000 Sites in Greece | Natura Map Greece",
-    seoDescription: "Explore an interactive map of Natura 2000 protected sites in Greece, including habitat and bird protection sites and coverage by region.",
+    seoTitle: seoMetadata.en.home.title,
+    seoDescription: seoMetadata.en.home.description,
     aboutHeading: "Natura 2000 in Greece",
     about: "Explore Greece's protected sites, including Sites of Community Importance (SCI), Special Protection Areas (SPA), and Natura 2000 coverage by region.",
     lastSync: "Data last synced:",

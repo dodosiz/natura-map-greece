@@ -9,6 +9,7 @@ describe("updatePageMetadata", () => {
       <meta property="og:description" />
       <meta property="og:url" />
       <meta property="og:locale" />
+      <meta property="og:locale:alternate" />
       <link rel="canonical" />
       <link rel="alternate" hreflang="el" />
       <link rel="alternate" hreflang="en" />
@@ -31,6 +32,7 @@ describe("updatePageMetadata", () => {
       "Explore Natura 2000 sites in Greece.",
     );
     expect(document.querySelector('meta[property="og:locale"]')).toHaveAttribute("content", "en_US");
+    expect(document.querySelector('meta[property="og:locale:alternate"]')).toHaveAttribute("content", "el_GR");
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       "href",
       "https://natura-map.gr/?lang=en",

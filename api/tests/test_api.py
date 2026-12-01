@@ -1,7 +1,9 @@
 import json
 import sqlite3
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 from fastapi.testclient import TestClient
@@ -69,18 +71,78 @@ def test_regions_and_stats(client):
     assert s["total_sites"] == 3 and s["by_type"]["SPA"]["count"] == 1 and s["last_etl_run"]["n_sites"] == 3
 
 
-def test_legal_pages_serve_frontend_entrypoint(client, tmp_path, monkeypatch):
+class PageHead(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.html_attrs = {}
+        self.links = {}
+        self.meta = {}
+        self.title = ""
+        self.in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "html":
+            self.html_attrs = attrs
+        if tag == "link" and attrs.get("rel") in ("canonical", "alternate"):
+            self.links[(attrs["rel"], attrs.get("hreflang"))] = attrs["href"]
+        if tag == "meta" and (attrs.get("name") or attrs.get("property")):
+            self.meta[attrs.get("name") or attrs["property"]] = attrs.get("content")
+        if tag == "title":
+            self.in_title = True
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+
+
+@pytest.mark.parametrize("path", ["/", "/privacy", "/imprint"])
+@pytest.mark.parametrize("language", ["el", "en"])
+def test_initial_html_has_page_and_language_specific_metadata(client, tmp_path, monkeypatch, path, language):
     from app import main
 
+    web = Path(__file__).resolve().parents[2] / "web"
     frontend = tmp_path / "static"
     frontend.mkdir()
-    (frontend / "index.html").write_text("<html>legal app</html>", encoding="utf-8")
+    (frontend / "index.html").write_text((web / "index.html").read_text(encoding="utf-8"), encoding="utf-8")
+    metadata = (web / "public" / "seo-metadata.json").read_text(encoding="utf-8")
+    (frontend / "seo-metadata.json").write_text(metadata, encoding="utf-8")
     monkeypatch.setattr(main, "frontend_dir", frontend)
 
-    for path in ("/privacy", "/imprint"):
-        response = client.get(path)
-        assert response.status_code == 200
-        assert response.text == "<html>legal app</html>"
+    response = client.get(path, params={"lang": language, "utm_source": "test"})
+    assert response.status_code == 200
+    head = PageHead()
+    head.feed(response.text)
+    expected = json.loads(metadata)[language][path.lstrip("/") or "home"]
+    url = f"https://natura-map.gr{path}"
+    canonical = url + ("?lang=en" if language == "en" else "")
+    assert head.html_attrs["lang"] == language
+    assert head.title == expected["title"]
+    assert head.meta["description"] == expected["description"]
+    assert head.meta["og:url"] == canonical
+    assert head.links[("canonical", None)] == canonical
+    assert head.links[("alternate", "el")] == url
+    assert head.links[("alternate", "en")] == url + "?lang=en"
+    assert head.links[("alternate", "x-default")] == url
+    assert ('"@type": "WebApplication"' in response.text) == (path == "/")
+    if path != "/":
+        assert "Χάρτης Natura 2000 στην Ελλάδα</h1>" not in response.text
+
+
+def test_sitemap_lists_canonical_language_variants():
+    sitemap = Path(__file__).resolve().parents[2] / "web" / "public" / "sitemap.xml"
+    urls = {node.text for node in ElementTree.parse(sitemap).findall(
+        ".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc"
+    )}
+    assert urls == {
+        f"https://natura-map.gr{path}{query}"
+        for path in ("/", "/privacy", "/imprint")
+        for query in ("", "?lang=en")
+    }
 
 
 def test_missing_db_gives_503(tmp_path, monkeypatch):

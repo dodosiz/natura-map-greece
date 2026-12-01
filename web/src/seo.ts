@@ -24,6 +24,7 @@ export function updatePageMetadata({ title, description, language, path }: PageM
   setMetaContent('meta[property="og:description"]', description);
   setMetaContent('meta[property="og:url"]', canonical.href);
   setMetaContent('meta[property="og:locale"]', language === "el" ? "el_GR" : "en_US");
+  setMetaContent('meta[property="og:locale:alternate"]', language === "el" ? "en_US" : "el_GR");
   document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute("href", canonical.href);
 
   for (const alternateLanguage of ["el", "en"] as const) {

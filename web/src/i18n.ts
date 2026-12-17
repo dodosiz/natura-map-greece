@@ -18,6 +18,10 @@ export interface Messages {
   dataCredit: string;
   dataModified: string;
   language: string;
+  theme: string;
+  themeDefault: string;
+  themeLight: string;
+  themeDark: string;
   seoTitle: string;
   seoDescription: string;
   aboutHeading: string;
@@ -75,6 +79,10 @@ export const TEXT: Record<Language, Messages> = {
     dataCredit: "Πηγές δεδομένων:",
     dataModified: "αναπροβολή, απλοποίηση και παράγωγα μεγέθη",
     language: "Γλώσσα",
+    theme: "Θέμα",
+    themeDefault: "Συστήματος",
+    themeLight: "Φωτεινό",
+    themeDark: "Σκοτεινό",
     seoTitle: seoMetadata.el.home.title,
     seoDescription: seoMetadata.el.home.description,
     aboutHeading: "Το δίκτυο Natura 2000 στην Ελλάδα",
@@ -130,6 +138,10 @@ export const TEXT: Record<Language, Messages> = {
     dataCredit: "Data sources:",
     dataModified: "reprojected, simplified, derived measurements",
     language: "Language",
+    theme: "Theme",
+    themeDefault: "System",
+    themeLight: "Light",
+    themeDark: "Dark",
     seoTitle: seoMetadata.en.home.title,
     seoDescription: seoMetadata.en.home.description,
     aboutHeading: "Natura 2000 in Greece",

@@ -4,6 +4,7 @@ import { initialLanguage, pageHref } from "./lang";
 import { openCookieSettings } from "./consent";
 import { updatePageMetadata } from "./seo";
 import seoMetadata from "../public/seo-metadata.json";
+import ThemeControl from "./ThemeControl";
 
 type LegalPageKind = "privacy" | "imprint";
 type Language = "el" | "en";
@@ -110,6 +111,10 @@ const LEGAL_COPY: Record<
                 Μπορείτε να την αλλάξετε ή να ανακαλέσετε τη συγκατάθεση οποτεδήποτε, εξίσου
                 εύκολα όπως τη δώσατε. Η ανάκληση διαγράφει τα cookies του Google Analytics και
                 σταματά τη συλλογή. Η απόρριψη δεν επηρεάζει τη χρήση του ιστότοπου.
+              </p>
+              <p>
+                Η επιλογή εμφάνισης (θέμα συστήματος, φωτεινό ή σκοτεινό) αποθηκεύεται τοπικά
+                στο πρόγραμμα περιήγησης με το κλειδί «theme» ώστε να διατηρείται στις επόμενες επισκέψεις.
               </p>
               <p>
                 <button type="button" className="cookie-settings-btn" onClick={openCookieSettings}>
@@ -331,6 +336,10 @@ const LEGAL_COPY: Record<
                 cookies and stops collection. Rejecting does not affect your use of the website.
               </p>
               <p>
+                Your appearance preference (system, light, or dark) is stored locally in your
+                browser under the key “theme” so it is remembered on future visits.
+              </p>
+              <p>
                 <button type="button" className="cookie-settings-btn" onClick={openCookieSettings}>
                   Cookie settings
                 </button>
@@ -486,6 +495,7 @@ export default function LegalPage({ page }: { page: LegalPageKind }) {
           ))}
         </div>
       </header>
+      <ThemeControl language={language} />
       <nav className="legal-nav"       aria-label={text.legalNav}>
         <a href={pageHref("/privacy", language)} aria-current={page === "privacy" ? "page" : undefined}>
                 {text.privacyPolicy}

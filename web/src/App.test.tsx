@@ -414,7 +414,7 @@ describe("site search", () => {
     fireEvent.click(screen.getByRole("button", { name: /ΖΕΠ \(πτηνά\)/ }));
     expect(screen.getByRole("button", { name: /ΖΕΠ \(πτηνά\)/ })).toHaveAttribute("aria-pressed", "false");
     fireEvent.change(input, { target: { value: "ελ-b" } });
-    expect(screen.getAllByRole("option")).toHaveLength(1);
+    expect(within(screen.getByRole("listbox", { name: "Αναζήτηση περιοχών με όνομα ή κωδικό" })).getAllByRole("option")).toHaveLength(1);
     fireEvent.keyDown(input, { key: "ArrowDown" });
     fireEvent.keyDown(input, { key: "Enter" });
     expect(screen.getByRole("button", { name: /ΖΕΠ \(πτηνά\)/ })).toHaveAttribute("aria-pressed", "true");
@@ -424,7 +424,7 @@ describe("site search", () => {
 
   it("shows a no-results row after two characters", async () => {
     render(<App />);
-    const input = screen.getByRole("combobox");
+    const input = screen.getByRole("combobox", { name: "Αναζήτηση περιοχών με όνομα ή κωδικό" });
     await waitFor(() => expect(input).not.toBeDisabled());
     fireEvent.change(input, { target: { value: "z" } });
     expect(screen.queryByText("Δεν βρέθηκαν αποτελέσματα")).toBeNull();

@@ -11,6 +11,7 @@ import InfoButton from "./InfoButton";
 import { TEXT } from "./i18n";
 import { initialLanguage, pageHref } from "./lang";
 import { updatePageMetadata } from "./seo";
+import ThemeControl from "./ThemeControl";
 
 export const COLORS: Record<SiteType, string> = { SCI: "#2563eb", SPA: "#d97706", SCISPA: "#059669" };
 const TYPES: SiteType[] = ["SCI", "SPA", "SCISPA"];
@@ -511,6 +512,7 @@ export default function App() {
           </div>
           <InfoButton language={language} />
         </div>
+        <ThemeControl language={language} />
         <SiteSearch sites={sites} language={language} loaded={status.sites === "ok"} onChoose={chooseSite} onActivate={openSheet} />
         {selection && <FeatureCard selection={selection} language={language} onClose={clearSelection} />}
         {failed.length > 0 && (
